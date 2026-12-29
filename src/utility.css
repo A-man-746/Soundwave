@@ -1,0 +1,35 @@
+.border{
+    border: 1px solid red;
+    margin: 3px;
+}
+.flex{
+    display: flex;
+    gap: 15px;
+}
+.justify-center{
+    justify-content: center;
+}
+.items-center{
+    align-items: center;
+}
+.invert{
+    filter: invert(1);
+}
+.rounded{
+    border-radius: 10px;
+}
+.m-1{
+    margin: 6px;
+}
+.p-1{
+    padding: 8px;
+}
+.img{
+    width: 15px;
+}
+.gap{
+    gap: 6px;
+}
+.padding_bottom{
+    padding-bottom: 6px;
+}

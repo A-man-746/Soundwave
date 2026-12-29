@@ -1,122 +1,112 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
-
+import "./style.css"
+import "./utility.css"
 function App() {
-  const [count, setCount] = useState(0)
-
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
+    <div className="container">
+      <div className="left">
+        <div className="home bg-grey rounded m-1">
+          <h2>SoundWave</h2>
+          <div className="homeSp">
+            <img src="home.svg" className="invert img" alt="" />
+            <h3>Home</h3>
+          </div>
+          <div className="searchSp">
+            <img src="search.svg" className = "invert img" alt="" />
+            <h3>Search</h3>
+          </div>
         </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+        <div className="library bg-grey rounded m-1 p-1">
+          <div className="heading">
+            <img src="playlist.svg" className="invert img" alt="" />
+            <h3>Your Library</h3>
+          </div>
+          <div className="footer">
+            <div>
+              <a href="https://www.spotify.com/in-en/legal/">Legal</a>
+            </div>
 
-      <div className="ticks"></div>
+            <div>
+              <a href="https://www.spotify.com/in-en/safetyandprivacy/">Safety &amp; Privacy Center</a>
+            </div>
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
+            <div>
+              <a href="https://www.spotify.com/in-en/legal/privacy-policy/">Privacy Policy</a>
+            </div>
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+            <div>
+              <a href="https://www.spotify.com/in-en/legal/cookies-policy/">Cookies</a>
+            </div>
+
+            <div>
+              <a href="https://www.spotify.com/in-en/legal/privacy-policy/#s3">About Ads</a>
+            </div>
+
+            <div>
+              <a href="https://www.spotify.com/in-en/accessibility/">Accessibility</a>
+            </div>
+            <div>
+              <a href="https://www.spotify.com/legal/cookies-policy/">Cookies</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div className="right bg-grey">
+        <div className="header p-1">
+          <div className="nav m-1 p-1">
+            <img src="left.svg" className="invert img leftArrow" alt="" />
+            <img src="right.svg" className="invert img rightArrow" alt="" />
+          </div>
+          <div className="buttons flex m-1 p-1">
+            <button className="loginBtn" type="button">Log in</button>
+            <button className="signupBtn" type="button">Sign up</button>
+          </div>
+        </div>
+        <div className="playlists">
+          <h1 className="m-1 padding_bottom">Top Recommendations</h1>
+          <div className="card-container">
+            <div className="cc">
+              <div className="cover-art"></div>
+              <h3>Daily Mix</h3>
+              <p>A collection of music tracks</p>
+            </div>
+            <div className="cc">
+              <div className="cover-art"></div>
+              <h3>Daily Mix</h3>
+              <p>A collection of music tracks</p>
+            </div>
+            <div className="cc">
+              <div className="cover-art"></div>
+              <h3>Daily Mix</h3>
+              <p>A collection of music tracks</p>
+            </div>
+            <div className="cc">
+              <div className="cover-art"></div>
+              <h3>Daily Mix</h3>
+              <p>A collection of music tracks</p>
+            </div>
+            <div className="cc">
+              <div className="cover-art"></div>
+              <h3>Daily Mix</h3>
+              <p>A collection of music tracks</p>
+            </div>
+            <div className="cc">
+              <div className="cover-art"></div>
+              <h3>Daily Mix</h3>
+              <p>A collection of music tracks</p>
+            </div>
+            <div className="cc">
+              <div className="cover-art"></div>
+              <h3>Daily Mix</h3>
+              <p>A collection of music tracks</p>
+            </div>
+          </div>
+        </div>
+        <div className="playbar">
+          <p>No Track Selected</p>
+          <button type="button" disabled>Play</button>
+        </div>
+      </div>
+    </div>
+  );
 }
-
-export default App
+export default App;
