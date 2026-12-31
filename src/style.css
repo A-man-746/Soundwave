@@ -1,7 +1,7 @@
 *{
     margin: 0%;
     padding: 0%;
-    box-sizing: border-box4a;
+    box-sizing: border-box;
 }
 html,body{
     height: 100%;
@@ -68,6 +68,8 @@ a{
     width: 100%;
     padding: 5px;
     font-weight: bold;
+    transition: transform 0.2s ease;
+    cursor: pointer;
 }
 .homeSp{
     display: flex;
@@ -76,6 +78,11 @@ a{
     width: 100%;
     padding: 8px;
     font-weight: bold;
+    transition: transform 0.2s ease;
+    cursor: pointer;
+}
+.searchSp:hover,.homeSp:hover{
+    transform: scale(1.05);
 }
 .home h2{
     padding: 12px;
@@ -91,7 +98,7 @@ a{
     background-color: rgb(30,30,30);
 }
 .card-container{
-    overflow: hidden;
+    overflow: visible;
     display: grid;
     grid-template-columns: repeat(5,minmax(0,1fr));
     column-gap: 20px;
@@ -120,12 +127,21 @@ a{
     /* padding-top: 5px; */
     border-radius: 8px;
     padding: 16px;
+    padding-bottom: 10px;
     padding-top: 10px;
     /* padding-bottom: 38px; */
     background-color: #252525;
     transition: transform 0.3s ease,
     box-shadow 0.3s ease;
     position: relative;
+}
+.play{
+    transition: transform 0.3s ease;
+}
+.play:hover{
+    cursor: pointer;
+    transform: scale(1.4);
+    z-index: 10;
 }
 .cc:hover{
     cursor: pointer;
@@ -148,11 +164,6 @@ a{
 }
 .card8{
     object-position: top;
-}
-.play{
-    position: absolute;
-    right: 22px;
-    bottom: 101px;
 }
 /* Scrollbar width */
 ::-webkit-scrollbar {
@@ -214,20 +225,22 @@ a:hover{
 .playbar{
     position: fixed;
     bottom: 9px;
-    left: 25.3%;
-    border-radius: 12px;
+    left: 25.6%;
     width: 73.7%;
-    height: 70px;
+    height: 85px;
     background-color: #222;
     display: flex;
     align-items: center;
     justify-content: center;
+    overflow: visible;
 }
 .songButtons {
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 25px;
+    position: absolute;
+    bottom: 10%;
 }
 .songButtons img {
     width: 30px;
@@ -254,4 +267,25 @@ a:hover{
     transform: scale(1.2);
     color: rgb(0, 0, 0);
     cursor: pointer;
+}
+.cover-wrap {
+    position: relative;
+    margin-bottom: 6px;
+}
+.cover-art {
+    /* position: relative; */
+    display: block;
+    margin-bottom: 0;
+}
+.play {
+    position: absolute;
+    right: 5%;
+    bottom: 10%;
+    width: 40px;
+    height: 40px;
+    transition: transform 0.3s ease;
+}
+.nowPlaying {
+    position: absolute;
+    top: 10px;
 }

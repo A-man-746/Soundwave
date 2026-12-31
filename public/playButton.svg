@@ -1,0 +1,25 @@
+
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 100 100"
+     width="50" height="50">
+
+    <defs>
+        <linearGradient id="multiPlay"
+            x1="0%" y1="100%" x2="100%" y2="0%">
+
+            <stop offset="0%" stop-color="#7928CA"/>
+            <stop offset="30%" stop-color="#FF0080"/>
+            <stop offset="65%" stop-color="#FF8C00"/>
+            <stop offset="100%" stop-color="#FFE600"/>
+
+        </linearGradient>
+    </defs>
+
+    <circle cx="50" cy="50" r="47"
+            fill="url(#multiPlay)"/>
+
+    <path d="M40 29 Q37 27 37 34 L37 66
+             Q37 73 43 69 L70 54
+             Q76 50 70 46 Z"
+          fill="white"/>
+</svg>

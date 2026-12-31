@@ -1,6 +1,37 @@
-import "./style.css"
-import "./utility.css"
+import { useRef, useState } from "react";
+import { songs } from "./songs";
+import "./style.css";
+import "./utility.css";
+import { getSongs } from "./itunes.js";
+import { recommendations } from "./recommendations.js";
+getSongs("Russian Bandana", 1).then(console.log);
 function App() {
+  const audioRef = useRef(null);
+  // const [songs,setSongs] = useState([]);
+  // const [message,setMessage] = useState("Loading Recommendations....")`;
+  const [current, setCurrent] = useState(null);
+  const [isPlaying, setIsPlaying] = useState(false);
+  function playSong(index) {
+    const audio = audioRef.current;
+    if (index !== current) {
+      audio.src = songs[index].src;
+      setCurrent(index);
+    }
+    audio.play().catch(console.error);
+  }
+  function togglePlay() {
+    if (current == null) playSong(0);
+    else if (isPlaying) audioRef.current.pause();
+    else playSong(current);
+  }
+  function next() {
+    playSong(current === null ? 0 : (current + 1) % songs.length);
+  }
+
+  function prev() {
+    playSong(current === null ? 0 : (current - 1 + songs.length) % songs.length);
+  }
+
   return (
     <div className="container">
       <div className="left">
@@ -11,7 +42,7 @@ function App() {
             <h3>Home</h3>
           </div>
           <div className="searchSp">
-            <img src="search.svg" className = "invert img" alt="" />
+            <img src="search.svg" className="invert img" alt="" />
             <h3>Search</h3>
           </div>
         </div>
@@ -64,46 +95,35 @@ function App() {
         <div className="playlists">
           <h1 className="m-1 padding_bottom">Top Recommendations</h1>
           <div className="card-container">
-            <div className="cc">
-              <div className="cover-art"></div>
-              <h3>Daily Mix</h3>
-              <p>A collection of music tracks</p>
-            </div>
-            <div className="cc">
-              <div className="cover-art"></div>
-              <h3>Daily Mix</h3>
-              <p>A collection of music tracks</p>
-            </div>
-            <div className="cc">
-              <div className="cover-art"></div>
-              <h3>Daily Mix</h3>
-              <p>A collection of music tracks</p>
-            </div>
-            <div className="cc">
-              <div className="cover-art"></div>
-              <h3>Daily Mix</h3>
-              <p>A collection of music tracks</p>
-            </div>
-            <div className="cc">
-              <div className="cover-art"></div>
-              <h3>Daily Mix</h3>
-              <p>A collection of music tracks</p>
-            </div>
-            <div className="cc">
-              <div className="cover-art"></div>
-              <h3>Daily Mix</h3>
-              <p>A collection of music tracks</p>
-            </div>
-            <div className="cc">
-              <div className="cover-art"></div>
-              <h3>Daily Mix</h3>
-              <p>A collection of music tracks</p>
-            </div>
+            {songs.map((song, index) => (
+              <div className="cc" key={song.id} onClick={() => playSong(index)}>
+                <div className="cover-wrap">
+                  <img src={song.cover} alt={song.title} className="cover-art" />
+                  <div className="play">
+                    <img src="playButton.svg" alt="Play" />
+                  </div>
+                </div>
+                <h3>{song.title}</h3>
+                <p>{song.artist}</p>
+              </div>
+            ))}
           </div>
         </div>
         <div className="playbar">
-          <p>No Track Selected</p>
-          <button type="button" disabled>Play</button>
+          <p className="nowPlaying">
+            {current === null ? "No track selected" : songs[current].title}
+          </p>
+          <div className="songButtons">
+            <img src="/prev.svg" alt="Previous" onClick={prev} />
+            <img src={isPlaying ? "/pause.svg" : "/play.svg"} alt="Play or pause" onClick={togglePlay} />
+            <img src="/next.svg" alt="Next" onClick={next} />
+          </div>
+          <audio
+            ref={audioRef}
+            onPlay={() => setIsPlaying(true)}
+            onPause={() => setIsPlaying(false)}
+            onEnded={next}
+          />
         </div>
       </div>
     </div>
