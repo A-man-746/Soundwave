@@ -1,11 +1,17 @@
 export const recommendations = ["Apna Apna Aasman Harmeet",
     "Jhol Maanu Annural Khalid",
+    "Khairiyat",
+    "Wavy Karan Aujla",
+    "Koi Mil Gaya",
+    "Dil To Paagal Hai",
+    "Mere Khwaabo Me Jo Aaye",
     "Koi Apna Hoga Tony Kakkar",
     "Kun Faya Kun",
-    "Mann Mera Gajendra Verma",
+    "Maane na Mann Mera Gajendra Verma",
     "Tum Atif Aslam Laila Majnu",
     "Wahi Karn Hu Mai Ravan Red Sky Records",
     "Tough Krish Rao",
     "Russian Bandana Dhanda Nyoliwala",
-    "Tension Dhanda Nyoliwala"
+    "Tension Dhanda Nyoliwala",
+    "Mai Jaha Rahoo"
 ];

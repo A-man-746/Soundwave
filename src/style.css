@@ -97,6 +97,29 @@ a{
     padding: 1%;
     background-color: rgb(30,30,30);
 }
+.small-card-container{
+    max-height: 63vh;
+    overflow-y: auto;
+    overflow-x: auto;
+}
+.small-cover-art{
+    height: 40px;
+}
+.smallcc{
+    transition: transform 0.2s ease;
+    overflow: hidden;
+    background-color: #371f1f;
+    margin: 6px;
+    padding: 12px;
+    border-radius: 6px;
+    max-height: 60px;
+    max-width: 100%;
+    flex-shrink: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    box-sizing: border-box;
+}
 .card-container{
     overflow: visible;
     display: grid;
@@ -146,6 +169,12 @@ a{
 .cc:hover{
     cursor: pointer;
     transform: scale(1.1);
+    z-index: 10;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
+}
+.smallcc:hover{
+    cursor: pointer;
+    transform: scale(1.02);
     z-index: 10;
     box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
 }
@@ -288,4 +317,94 @@ a:hover{
 .nowPlaying {
     position: absolute;
     top: 10px;
+}
+.searchBox {
+    display: flex;
+    align-items: center;
+    flex: 1;
+    max-width: 350px;
+    margin: 0 15px;
+}
+
+.searchBox input {
+    width: 100%;
+    padding: 10px 18px;
+    border-radius: 25px;
+    border: none;
+    outline: none;
+    background-color: #242424;
+    color: white;
+    font-size: 14px;
+    transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.searchBox input:focus {
+    background-color: #2a2a2a;
+    box-shadow: 0 0 0 2px white;
+}
+
+.searchBox input::placeholder {
+    color: #b3b3b3;
+}
+.cc {
+    padding-bottom: 50px;
+}
+
+.cc .heartBtn {
+    position: absolute;
+    top: 240px;
+    left: 75%;
+    right: 10px;
+    bottom: 10px;
+
+    width: 40px;
+    height: 40px;
+    min-width: 0;
+    padding: 0;
+    margin: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: rgba(255, 255, 255, 0.1);
+    border: none;
+    border-radius: 50%;
+    color: white;
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+    transition: transform 0.2s, background 0.2s;
+}
+
+.cc .heartBtn:hover {
+    background: rgba(255, 255, 255, 0.25);
+    transform: scale(1.15);
+    color: red;
+}
+
+.cc .liked {
+    color: red;
+}
+.cc {
+    position: relative;
+    box-sizing: border-box;
+    width: 170px;
+    height: 300px;
+    flex-shrink: 0;
+    overflow: hidden;
+}
+
+.cc img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+}
+
+.cc h2,
+.cc h3,
+.cc p {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
